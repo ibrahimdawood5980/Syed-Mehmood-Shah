@@ -25,3 +25,33 @@ body:after{
   100%{transform:translateX(65%) skewX(-12deg);opacity:.12}
 }
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
+
+
+/* Reference-portfolio motion language: floating tech labels, code mark and motto */
+.float-chip{animation:referenceFloat 3.6s ease-in-out infinite!important}
+.chip-html{animation-delay:0s!important}
+.chip-css{animation-delay:-1.2s!important}
+.chip-js{animation-delay:-2.4s!important}
+.motto-float{display:inline-block;color:var(--blue);animation:referenceFloat 3.6s ease-in-out infinite;will-change:transform}
+.float-code-symbol{
+ position:absolute;z-index:4;left:4%;bottom:22%;width:58px;height:58px;
+ display:grid;place-items:center;border:1px solid rgba(112,184,255,.38);
+ border-radius:12px;background:rgba(12,36,61,.88);color:var(--cyan);
+ font:700 19px var(--mono);box-shadow:0 14px 35px rgba(0,0,0,.24);
+ animation:referenceFloat 3.6s ease-in-out infinite -1.8s;will-change:transform
+}
+.code-window{animation:editorHover 7s ease-in-out infinite;transform-origin:center}
+@keyframes referenceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes editorHover{0%,100%{transform:perspective(1000px) rotateY(-5deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-3deg) rotateX(1deg) translateY(-7px)}}
+/* Smooth reveal used by the reference portfolio */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.visible{opacity:1;transform:translateY(0)}
+.journey-tabs .journey-tab{transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease}
+.journey-tabs .journey-tab:hover{transform:translateX(5px)}
+.project-card{transition:transform .45s ease}
+.project-card:hover{transform:translateY(-8px)}
+.skill-item{transition:transform .35s ease,color .35s ease,background .35s ease}
+.skill-item:hover{transform:translateY(-6px)}
+@media(max-width:700px){.float-code-symbol{left:0;bottom:15%;width:46px;height:46px;font-size:15px}.code-window{animation:editorHoverMobile 7s ease-in-out infinite}}
+@keyframes editorHoverMobile{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.float-chip,.motto-float,.float-code-symbol,.code-window{animation:none!important}}
