@@ -4,13 +4,17 @@
 
 
 
-/* Canvas background layer: stays behind all page content */
-#particle-network{
- position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
- display:block!important;z-index:0!important;pointer-events:none!important;
- opacity:1!important;mix-blend-mode:screen!important;
+/* Original full-page interactive particle canvas */
+#mouse-particles {
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100vh!important;
+ display:block!important;
+ pointer-events:none!important;
+ z-index:0!important;
 }
-body{position:relative;isolation:isolate}
-.site-header{position:sticky!important;top:0!important;z-index:20!important}
-main,.site-footer{position:relative;z-index:1}
-.ambient{z-index:0;opacity:.08}
+body { position:relative; isolation:isolate; }
+.site-header { position:sticky!important; top:0!important; z-index:20!important; }
+main,.site-footer { position:relative; z-index:1; }
+.ambient { z-index:0; opacity:.08; }
