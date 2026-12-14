@@ -51,7 +51,28 @@ body{background:radial-gradient(ellipse at 88% 48%,#073d83 0%,#041631 38%,#020a1
   filter:drop-shadow(0 18px 28px rgba(0,12,35,.32));
 }
 @media(max-width:600px){.hero-portrait{border-radius:24px}}
-</style>
+
+/* Match portrait rounding on every edge and unify CTA styling */
+.hero-portrait{
+  border-radius:32px!important;
+  -webkit-clip-path:inset(0 round 32px);
+  clip-path:inset(0 round 32px);
+  overflow:hidden;
+}
+.header-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 25px!important;border:1px solid #079cff!important;
+  border-radius:32px!important;
+  background:linear-gradient(110deg,#08b8ff,#0648ed)!important;
+  color:#fff!important;font-size:14px;font-weight:700;
+  box-shadow:0 0 28px #087cff77!important;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+.header-cta:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 34px #087cff99!important}
+@media(max-width:600px){
+ .hero-portrait{-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);border-radius:24px!important}
+ .header-cta{padding:12px 17px!important;font-size:12px}
+}</style>
 </head>
 <body>
 <div class="noise"></div><div class="glow a"></div><div class="glow b"></div><canvas id="particles" aria-hidden="true"></canvas>
