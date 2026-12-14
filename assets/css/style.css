@@ -3,15 +3,14 @@
 
 
 
-/* Full-page animated particle network background */
-body{position:relative;isolation:isolate}
+
+/* Canvas background layer: stays behind all page content */
 #particle-network{
- position:fixed;inset:0;width:100%;height:100%;z-index:0;
- pointer-events:none;opacity:.78
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ display:block!important;z-index:0!important;pointer-events:none!important;
+ opacity:1!important;mix-blend-mode:screen!important;
 }
-body>*:not(#particle-network){z-index:1}
-.site-header{position:sticky;top:0;z-index:50}
+body{position:relative;isolation:isolate}
+.site-header{position:sticky!important;top:0!important;z-index:20!important}
 main,.site-footer{position:relative;z-index:1}
-#particle-network{display:block;visibility:visible;mix-blend-mode:screen}
-.ambient{z-index:0;opacity:.10}
-@media(prefers-reduced-motion:reduce){#particle-network{opacity:.35}}
+.ambient{z-index:0;opacity:.08}
