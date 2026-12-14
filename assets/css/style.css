@@ -9,6 +9,9 @@ body{position:relative;isolation:isolate}
  position:fixed;inset:0;width:100%;height:100%;z-index:0;
  pointer-events:none;opacity:.78
 }
-body>*:not(#particle-network){position:relative;z-index:1}
+body>*:not(#particle-network){z-index:1}
+.site-header{position:sticky;top:0;z-index:50}
+main,.site-footer{position:relative;z-index:1}
+#particle-network{display:block;visibility:visible;mix-blend-mode:screen}
 .ambient{z-index:0;opacity:.10}
 @media(prefers-reduced-motion:reduce){#particle-network{opacity:.35}}
